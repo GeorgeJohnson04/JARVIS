@@ -1,10 +1,10 @@
 {
-  "_comment": "Copy the \"hooks\" block below into your Claude Code settings.json (~/.claude/settings.json or a project .claude/settings.json). This streams every action Claude takes into the J.A.R.V.I.S. HUD. Make sure server.py is running.",
+  "_comment": "Copy the \"hooks\" block below into your Claude Code settings.json (~/.claude/settings.json for all projects, or .claude/settings.json for one project). Replace ABSOLUTE_PATH_TO_REPO with the full path to your clone of this repo. On Windows use escaped backslashes, e.g. C:\\\\Users\\\\you\\\\jarvis-hud. Make sure server.py is running, then start a NEW Claude Code session.",
   "hooks": {
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+          { "type": "command", "command": "python \"ABSOLUTE_PATH_TO_REPO/hooks/report.py\"", "async": true, "timeout": 5 }
         ]
       }
     ],
@@ -12,7 +12,7 @@
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+          { "type": "command", "command": "python \"ABSOLUTE_PATH_TO_REPO/hooks/report.py\"", "async": true, "timeout": 5 }
         ]
       }
     ],
@@ -20,21 +20,21 @@
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+          { "type": "command", "command": "python \"ABSOLUTE_PATH_TO_REPO/hooks/report.py\"", "async": true, "timeout": 5 }
         ]
       }
     ],
     "Notification": [
       {
         "hooks": [
-          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+          { "type": "command", "command": "python \"ABSOLUTE_PATH_TO_REPO/hooks/report.py\"", "async": true, "timeout": 5 }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+          { "type": "command", "command": "python \"ABSOLUTE_PATH_TO_REPO/hooks/report.py\"", "async": true, "timeout": 5 }
         ]
       }
     ]

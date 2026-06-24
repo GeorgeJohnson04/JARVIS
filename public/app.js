@@ -55,7 +55,11 @@ function runBoot() {
       i++;
       setTimeout(tick, 230 + Math.random() * 160);
     } else {
-      setTimeout(() => { $("boot").classList.add("gone"); Snd.play("boot"); }, 700);
+      setTimeout(() => {
+        $("boot").classList.add("gone");
+        Snd.play("boot");
+        setTimeout(() => Voice.say("online"), 650);   // greeting after the power-up tone
+      }, 700);
     }
   };
   tick();
@@ -127,17 +131,17 @@ function cue(ev, type, phase, tool, status) {
   if (Date.now() < suppressUntil) return;   // don't replay sounds on reconnect
   if (type === "tool") {
     if (phase === "end") {
-      if (status === "error") { Snd.play("error"); flash(true); }
+      if (status === "error") { Snd.play("error"); flash(true); Voice.say("error"); }
     } else {
       Snd.play(status === "error" ? "error" : soundKeyFor(tool));
-      if (status === "error") flash(true);
+      if (status === "error") { flash(true); Voice.say("error"); }
     }
   } else if (type === "prompt") {
-    Snd.play("prompt"); flash(false);
+    Snd.play("prompt"); flash(false); Voice.say("directive");
   } else if (type === "thinking") {
     Snd.play("thinking");
   } else if (type === "response") {
-    Snd.play("done"); flash(false);
+    Snd.play("done"); flash(false); Voice.say("done");
   }
 }
 function soundKeyFor(tool) {
@@ -436,6 +440,49 @@ soundBtn.addEventListener("click", () => {
   if (on) Snd.play("boot");
 });
 reflectSound();
+
+// voice toggle
+const voiceBtn = $("voiceBtn");
+function reflectVoice() {
+  const on = Voice.isEnabled() && Voice.available();
+  voiceBtn.classList.toggle("muted", !on);
+  voiceBtn.innerHTML = on ? "🎙 VOICE" : "🎙 VOICE OFF";
+}
+voiceBtn.addEventListener("click", () => {
+  const on = Voice.toggle();
+  reflectVoice();
+  if (on) Voice.say("online");   // the click is the gesture that lets speech start
+});
+if (!Voice.available()) voiceBtn.disabled = true;
+reflectVoice();
+
+// voice picker — lists the English voices this browser offers
+const voiceSelect = $("voiceSelect");
+function labelVoice(v) {
+  const lang = (v.lang || "").toLowerCase();
+  const flag = lang.startsWith("en-gb") ? "🇬🇧 " : lang.startsWith("en-us") ? "🇺🇸 " : "";
+  const name = v.name
+    .replace(/^Microsoft /, "")
+    .replace(/ Online \(Natural\)/, " (Natural)")
+    .replace(/ - .*/, "");
+  return flag + name;
+}
+function populateVoices() {
+  if (!Voice.available()) { voiceSelect.style.display = "none"; return; }
+  const list = Voice.voices();
+  if (!list.length) return;                 // voices not loaded yet; voiceschanged will refire
+  const cur = Voice.currentName();
+  voiceSelect.innerHTML = list
+    .map((v) => `<option value="${v.name.replace(/"/g, "&quot;")}"${v.name === cur ? " selected" : ""}>${labelVoice(v)}</option>`)
+    .join("");
+}
+voiceSelect.addEventListener("change", () => {
+  Voice.setVoiceByName(voiceSelect.value);
+  if (!Voice.isEnabled()) { Voice.toggle(); reflectVoice(); }   // turn voice on if it was off
+  Voice.say("online");                                          // hear the chosen voice immediately
+});
+populateVoices();
+if (window.speechSynthesis) speechSynthesis.addEventListener("voiceschanged", populateVoices);
 
 // subtle hover blips on all HUD buttons
 document.querySelectorAll(".hud-btn").forEach((b) =>

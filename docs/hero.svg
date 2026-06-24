@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dff6ff"/>
+      <stop offset="32%" stop-color="#34e7ff"/>
+      <stop offset="64%" stop-color="#18a8ff"/>
+      <stop offset="100%" stop-color="#0a4f7a"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#18a8ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#18a8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#18a8ff"/>
+      <stop offset="100%" stop-color="#34e7ff"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1f6fa8" fill-opacity="0.18"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="480" fill="#02060d"/>
+  <rect width="1200" height="480" fill="url(#dots)"/>
+  <rect width="1200" height="480" fill="none" stroke="#18a8ff" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- corner brackets -->
+  <g stroke="#34e7ff" stroke-width="3" fill="none" stroke-opacity="0.8">
+    <path d="M24 56 V24 H56"/>
+    <path d="M1176 56 V24 H1144"/>
+    <path d="M24 424 V456 H56"/>
+    <path d="M1176 424 V456 H1144"/>
+  </g>
+
+  <!-- arc reactor -->
+  <g transform="translate(248 240)">
+    <circle r="150" fill="url(#halo)"/>
+    <circle r="112" fill="none" stroke="#18a8ff" stroke-opacity="0.35" stroke-width="2"/>
+    <circle r="112" fill="none" stroke="#34e7ff" stroke-width="3" stroke-dasharray="120 300" stroke-linecap="round"/>
+    <circle r="86" fill="none" stroke="#18a8ff" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 10"/>
+    <circle r="60" fill="none" stroke="#34e7ff" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="80 200" stroke-linecap="round"/>
+    <circle r="38" fill="url(#core)" filter="url(#glow)"/>
+    <path d="M0 -16 L14 8 L-14 8 Z M0 16 L14 -8 L-14 -8 Z" fill="#021018" fill-opacity="0.55"/>
+  </g>
+
+  <!-- title -->
+  <text x="468" y="150" fill="#eaf8ff" font-size="68" font-weight="700" letter-spacing="10" filter="url(#glow)">J.A.R.V.I.S.</text>
+  <text x="472" y="186" fill="#6b9cc2" font-size="16" letter-spacing="5">JUST A RATHER VERY INTELLIGENT SYSTEM</text>
+
+  <!-- online pill -->
+  <g transform="translate(472 206)">
+    <rect width="150" height="30" rx="15" fill="#081426" stroke="#18a8ff" stroke-opacity="0.5"/>
+    <circle cx="20" cy="15" r="5" fill="#34e7ff"/>
+    <text x="36" y="20" fill="#cbeeff" font-family="monospace" font-size="13" letter-spacing="2">ONLINE</text>
+  </g>
+  <text x="640" y="226" fill="#3f6585" font-family="monospace" font-size="13" letter-spacing="2">// watch Claude code in real time</text>
+
+  <!-- activity feed cards -->
+  <g font-family="monospace">
+    <!-- directive -->
+    <g transform="translate(468 258)">
+      <rect width="708" height="48" rx="8" fill="#0a1a30" fill-opacity="0.8" stroke="#18a8ff" stroke-opacity="0.18"/>
+      <rect width="3" height="48" rx="2" fill="#eaf8ff"/>
+      <rect x="14" y="9" width="30" height="30" rx="6" fill="#18a8ff" fill-opacity="0.12" stroke="#34e7ff" stroke-opacity="0.4"/>
+      <text x="29" y="30" fill="#eaf8ff" font-size="16" text-anchor="middle">▸</text>
+      <text x="58" y="29" fill="#cbeeff" font-size="15">Directive received: build the login flow</text>
+      <text x="676" y="29" fill="#3f6585" font-size="12">19:54:32</text>
+    </g>
+    <!-- edit -->
+    <g transform="translate(468 318)">
+      <rect width="708" height="48" rx="8" fill="#0a1a30" fill-opacity="0.8" stroke="#18a8ff" stroke-opacity="0.18"/>
+      <rect width="3" height="48" rx="2" fill="#18a8ff"/>
+      <rect x="14" y="9" width="30" height="30" rx="6" fill="#18a8ff" fill-opacity="0.12" stroke="#34e7ff" stroke-opacity="0.4"/>
+      <text x="29" y="31" fill="#34e7ff" font-size="16" text-anchor="middle">✎</text>
+      <text x="58" y="29" fill="#cbeeff" font-size="15">Editing  <tspan fill="#eaf8ff">LoginForm.tsx</tspan></text>
+      <text x="676" y="29" fill="#3f6585" font-size="12">19:54:58</text>
+    </g>
+    <!-- run -->
+    <g transform="translate(468 378)">
+      <rect width="708" height="48" rx="8" fill="#0a1a30" fill-opacity="0.8" stroke="#18a8ff" stroke-opacity="0.18"/>
+      <rect width="3" height="48" rx="2" fill="#46f0c2"/>
+      <rect x="14" y="9" width="30" height="30" rx="6" fill="#18a8ff" fill-opacity="0.12" stroke="#34e7ff" stroke-opacity="0.4"/>
+      <text x="29" y="30" fill="#46f0c2" font-size="15" text-anchor="middle">❯</text>
+      <text x="58" y="29" fill="#cbeeff" font-size="15">Executing  <tspan fill="#46f0c2">npm test</tspan>  —  12 passing</text>
+      <text x="676" y="29" fill="#3f6585" font-size="12">19:55:11</text>
+    </g>
+  </g>
+</svg>

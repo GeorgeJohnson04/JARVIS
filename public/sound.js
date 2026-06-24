@@ -113,3 +113,107 @@ const Snd = (() => {
 })();
 
 window.Snd = Snd;
+
+
+/* ===================================================================
+   J.A.R.V.I.S. voice
+   Spoken lines via the browser's built-in speech synthesis (no files).
+   Greets you when the interface comes online and narrates key moments.
+   =================================================================== */
+const Voice = (() => {
+  const synth = window.speechSynthesis;
+  let enabled = localStorage.getItem("jarvis-voice") !== "off";
+  let voice = null;
+  const SAVED = "jarvis-voice-name";
+
+  // Higher score = more "posh British Jarvis". Neural ("Natural") voices and
+  // en-GB males win; American/female voices are pushed down.
+  function score(v) {
+    const n = (v.name || "").toLowerCase();
+    const lang = (v.lang || "").toLowerCase();
+    let s = 0;
+    if (n.includes("natural")) s += 8;                 // Edge neural voices (much better)
+    if (n.includes("ryan")) s += 6;                    // Edge UK male — very Jarvis
+    if (n.includes("google uk english male")) s += 6;  // Chrome UK male
+    if (lang.startsWith("en-gb")) s += 5;              // British
+    else if (lang.startsWith("en-ie") || lang.startsWith("en-au")) s += 2;
+    else if (lang.startsWith("en")) s += 1;
+    if (/\b(george|guy|oliver|arthur|thomas|daniel|james|brian|male)\b/.test(n)) s += 3;
+    if (/\b(sonia|libby|hazel|zira|female|susan|catherine|samantha|victoria)\b/.test(n)) s -= 3;
+    return s;
+  }
+
+  // English voices, best first — used to populate the picker.
+  function englishVoices() {
+    if (!synth) return [];
+    return synth.getVoices()
+      .filter((v) => (v.lang || "").toLowerCase().startsWith("en"))
+      .sort((a, b) => score(b) - score(a));
+  }
+
+  function pickVoice() {
+    if (!synth) return;
+    const all = synth.getVoices();
+    if (!all.length) return;
+    const savedName = localStorage.getItem(SAVED);
+    const saved = savedName && all.find((v) => v.name === savedName);
+    voice = saved || englishVoices()[0] || all[0];
+  }
+  if (synth) {
+    pickVoice();
+    synth.addEventListener("voiceschanged", pickVoice);
+  }
+
+  function setVoiceByName(name) {
+    if (!synth) return;
+    const v = synth.getVoices().find((x) => x.name === name);
+    if (v) { voice = v; localStorage.setItem(SAVED, name); }
+  }
+
+  // Measured, posh delivery. Neural voices already sound great, so we only
+  // slow it slightly; pitch left near-natural to avoid distorting them.
+  function speak(text, { rate = 0.9, pitch = 0.95, vol = 1 } = {}) {
+    if (!enabled || !synth || !text) return;
+    try {
+      synth.cancel();            // never let lines pile up
+      const u = new SpeechSynthesisUtterance(text);
+      if (voice) { u.voice = voice; u.lang = voice.lang; }
+      u.rate = rate; u.pitch = pitch; u.volume = vol;
+      synth.speak(u);
+    } catch (_) {}
+  }
+
+  const LINES = {
+    online: [
+      "Good evening, sir. All systems are online.",
+      "J.A.R.V.I.S. at your service, sir.",
+      "Systems online. A pleasure to see you, sir.",
+      "All systems nominal. Standing by, sir.",
+    ],
+    directive: ["At once, sir.", "Very good, sir.", "As you wish, sir.", "Right away, sir.", "Consider it done, sir."],
+    done: ["Task complete, sir.", "All finished, sir.", "There you are, sir.", "Very good — the task is complete, sir.", "Done and dusted, sir."],
+    error: ["I'm afraid we've encountered a problem, sir.", "Something appears to have gone wrong, sir.", "An error, sir. Shall I take a closer look?"],
+    offline: ["Powering down. Good night, sir.", "Going offline, sir."],
+  };
+  function say(key) {
+    const a = LINES[key];
+    if (a) speak(a[(Math.random() * a.length) | 0]);
+  }
+
+  function setEnabled(v) {
+    enabled = v;
+    localStorage.setItem("jarvis-voice", v ? "on" : "off");
+    if (!v && synth) synth.cancel();
+  }
+
+  return {
+    speak, say, setEnabled, setVoiceByName,
+    voices: englishVoices,
+    currentName: () => (voice ? voice.name : null),
+    isEnabled: () => enabled,
+    available: () => !!synth,
+    toggle() { setEnabled(!enabled); return enabled; },
+  };
+})();
+
+window.Voice = Voice;

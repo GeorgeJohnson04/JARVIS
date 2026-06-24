@@ -126,6 +126,13 @@ html, body {
 }
 .hud-btn:hover { background: rgba(30,165,255,.18); box-shadow: 0 0 14px var(--glow); color: #fff; }
 .hud-btn.muted { color: var(--text-mute); border-color: var(--line); opacity: .7; }
+.hud-select {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .5px; color: var(--cyan);
+  background: var(--panel); border: 1px solid var(--line-2); border-radius: 6px;
+  padding: 6px 8px; cursor: pointer; max-width: 200px; outline: none;
+}
+.hud-select:hover { box-shadow: 0 0 10px var(--glow); }
+.hud-select option { background: #04101f; color: var(--text); }
 
 /* ---- main grid ---- */
 .grid {
