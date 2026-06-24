@@ -1,0 +1,42 @@
+{
+  "_comment": "Copy the \"hooks\" block below into your Claude Code settings.json (~/.claude/settings.json or a project .claude/settings.json). This streams every action Claude takes into the J.A.R.V.I.S. HUD. Make sure server.py is running.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python \"C:\\Users\\Tommy_w7c1d3j\\OneDrive\\Desktop\\Claude\\Jarvis\\hooks\\report.py\"" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S. — Claude Live Interface</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- animated background -->
+  <canvas id="bg"></canvas>
+  <div class="vignette"></div>
+  <div class="scanlines"></div>
+  <div id="flash"></div>
+
+  <!-- boot overlay -->
+  <div id="boot">
+    <div class="boot-core"></div>
+    <pre id="bootlog"></pre>
+  </div>
+
+  <div class="hud">
+    <!-- ===== TOP BAR ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 40 40"><polygon points="20,2 38,11 38,29 20,38 2,29 2,11" /></svg>
+        </div>
+        <div class="brand-text">
+          <h1>J.A.R.V.I.S.</h1>
+          <span>Just A Rather Very Intelligent System</span>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div class="ticker" id="ticker">awaiting instructions…</div>
+      </div>
+      <div class="topbar-right">
+        <div class="status-pill" id="conn"><i></i><span>CONNECTING</span></div>
+        <div class="clock" id="clock">--:--:--</div>
+        <button class="hud-btn" id="soundBtn" title="Toggle sound effects">🔊 SOUND</button>
+        <button class="hud-btn" id="demoBtn" title="Play a simulated coding session">▶ DEMO</button>
+        <button class="hud-btn" id="clearBtn" title="Clear the console">✕ CLEAR</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- ===== LEFT: REACTOR + CURRENT ACTION ===== -->
+      <section class="panel reactor-panel">
+        <div class="panel-label">CORE STATUS</div>
+        <div class="reactor" id="reactor">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <div class="reactor-core"><span id="reactorGlyph">◆</span></div>
+          <div class="reactor-sweep"></div>
+        </div>
+        <div class="current">
+          <div class="current-tool" id="currentTool">IDLE</div>
+          <div class="current-detail" id="currentDetail">Standing by for the next directive.</div>
+        </div>
+        <div class="mini-stats">
+          <div><b id="statActions">0</b><span>ACTIONS</span></div>
+          <div><b id="statFiles">0</b><span>FILES</span></div>
+          <div><b id="statErrors">0</b><span>ERRORS</span></div>
+        </div>
+      </section>
+
+      <!-- ===== CENTER: LIVE FEED ===== -->
+      <section class="panel feed-panel">
+        <div class="panel-label">
+          ACTIVITY STREAM
+          <span class="feed-live" id="feedLive">● LIVE</span>
+        </div>
+        <div class="feed" id="feed"></div>
+      </section>
+
+      <!-- ===== RIGHT: TELEMETRY ===== -->
+      <aside class="panel side-panel">
+        <div class="panel-label">TOOL TELEMETRY</div>
+        <div class="tools" id="tools"></div>
+
+        <div class="panel-label" style="margin-top:18px">FILES TOUCHED</div>
+        <div class="files" id="files"><div class="empty">— none yet —</div></div>
+
+        <div class="panel-label" style="margin-top:18px">SESSION</div>
+        <div class="session">
+          <div><span>Uptime</span><b id="uptime">00:00</b></div>
+          <div><span>Last event</span><b id="lastEvent">—</b></div>
+          <div><span>Throughput</span><b id="rate">0/min</b></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ===== BOTTOM SCAN BAR ===== -->
+    <footer class="botbar">
+      <div class="scanbar"><div class="scanbar-fill"></div></div>
+      <div class="botbar-text" id="botbarText">SYSTEMS NOMINAL // ALL SUBROUTINES RESPONSIVE</div>
+    </footer>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
