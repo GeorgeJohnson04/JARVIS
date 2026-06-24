@@ -173,10 +173,6 @@ docs/hero.svg        The banner above
 | Robotic / American voice | Open in Edge and pick a 🇬🇧 "Natural" voice — see [Voice](#️-voice). |
 | `Address already in use` | Another instance is on port 4321; close it or set `JARVIS_PORT`. |
 
-## 📄 License
-
-[MIT](LICENSE) — do whatever you like.
-
 ---
 
 <div align="center"><sub>Built for fun with Claude Code. "Sometimes you gotta run before you can walk."</sub></div>
